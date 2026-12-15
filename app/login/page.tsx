@@ -2,52 +2,47 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  useSignInWithUsernamePassword,
-  useSignUpWithUsernamePassword,
-} from "@convex-dev/auth/methods/username-password/react";
+import { useSignInWithUsernamePassword } from "@convex-dev/auth/methods/username-password/react";
 import { api } from "@/convex/_generated/api";
-
-// Sign-up is closed unless NEXT_PUBLIC_ALLOW_SIGNUP is set to "true".
-const canSignUp = process.env.NEXT_PUBLIC_ALLOW_SIGNUP === "true";
 
 export default function Login() {
   const { signIn, pending } = useSignInWithUsernamePassword(api.auth);
-  const { signUp, pending: creating } = useSignUpWithUsernamePassword(api.auth);
-  const [isNew, setIsNew] = useState(false);
   const [error, setError] = useState("");
+  const [show, setShow] = useState(false);
   const router = useRouter();
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
     const form = new FormData(e.currentTarget);
-    const details = {
-      username: String(form.get("username")),
+    const result = await signIn({
+      username: String(form.get("username")).trim(),
       password: String(form.get("password")),
-    };
-    const result =
-      isNew && canSignUp ? await signUp(details) : await signIn(details);
+    });
     if (result.status === "complete") router.push("/admin");
-    else setError(result.userError.error.replaceAll("_", " ").toLowerCase());
+    else setError("Wrong username or password. Please try again.");
   }
 
   return (
     <main className="login">
-      <h1>{isNew ? "Create account" : "Welcome back"}</h1>
+      <h1>Welcome back</h1>
       <form onSubmit={submit}>
-        <input name="username" placeholder="Username" autoComplete="username" required />
-        <input name="password" type="password" placeholder="Password" required />
+        <input name="username" placeholder="Username" autoComplete="username" autoCapitalize="none" required />
+        <input
+          name="password"
+          type={show ? "text" : "password"}
+          placeholder="Password"
+          autoComplete="current-password"
+          required
+        />
+        <button type="button" onClick={() => setShow(!show)}>
+          {show ? "Hide password" : "Show password"}
+        </button>
         {error && <p role="alert">{error}</p>}
-        <button className="primary-button" disabled={pending || creating}>
-          {isNew ? "Create account" : "Log in"}
+        <button className="primary-button" disabled={pending}>
+          {pending ? "Logging in..." : "Log in"}
         </button>
       </form>
-      {canSignUp && (
-        <button type="button" onClick={() => setIsNew(!isNew)}>
-          {isNew ? "I have an account" : "Create an account"}
-        </button>
-      )}
     </main>
   );
 }
