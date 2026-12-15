@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// The gift song. Paste the Spotify (or YouTube) link between the quotes.
-const DEFAULT_LINK = "PASTE_YOUR_SPOTIFY_LINK_HERE";
+// The gift song from Ruona.
+const DEFAULT_LINK = "https://open.spotify.com/track/6pk6E0SZxILzfaAGFngxEs";
 
 function toEmbed(raw: string): { src: string; height: number } | null {
   try {
@@ -69,7 +69,7 @@ export default function MusicPlayer() {
 
   function save() {
     if (!toEmbed(text)) {
-      setError("https://open.spotify.com/track/6pk6E0SZxILzfaAGFngxEs?si=IhE_ge0EReKy2XWGAYK2kg&utm_source=copy-link&rowId=c87e96b81c2b92aa");
+      setError("Paste a Spotify or YouTube link.");
       return;
     }
     setError("");
