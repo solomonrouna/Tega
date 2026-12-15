@@ -9,5 +9,10 @@ export const createUser = internalMutation({
     }),
   },
   returns: v.id("users"),
-  handler: async (ctx) => ctx.db.insert("users", {}),
+  handler: async (ctx) => {
+    if (process.env.ALLOW_SIGNUP !== "true") {
+      throw new Error("Sign-up closed");
+    }
+    return await ctx.db.insert("users", { role: "owner" });
+  },
 });
