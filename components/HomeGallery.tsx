@@ -51,7 +51,7 @@ export default function HomeGallery() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={g.url}
-                  alt="Nails by Tega"
+                  alt="Nailedbytega"
                   loading="lazy"
                   style={{
                     width: "100%",
@@ -83,7 +83,7 @@ export default function HomeGallery() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={open}
-            alt="Nails by Tega"
+            alt="Nailedbytega"
             style={{
               maxWidth: "100%",
               maxHeight: "100%",

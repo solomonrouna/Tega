@@ -13,7 +13,7 @@ const display = Bodoni_Moda({
 const body = Jost({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
-  title: "Nails by Tega",
+  title: "Nailedbytega",
   description: "Pretty nails and a little time for you.",
 };
 

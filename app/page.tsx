@@ -7,9 +7,9 @@ import { HeroPhoto, AboutText, ContactLinks } from "@/components/HomeProfile";
 import HomeGallery from "@/components/HomeGallery";
 
 export const metadata: Metadata = {
-  title: "Nails by Tega | Nail Studio",
+  title: "Nailedbytega | Nail Studio",
   description:
-    "Fresh sets and neat details. Book your appointment with Nails by Tega.",
+    "Fresh sets and neat details. Book your appointment with Nailedbytega.",
 };
 
 const steps = [
@@ -79,7 +79,7 @@ export default function Home() {
       </section>
 
       <section className="intro-section" id="about">
-        <span className="eyebrow">WELCOME TO NAILS BY TEGA</span>
+        <span className="eyebrow">WELCOME TO Nailedbytega</span>
         <h2>Your hands deserve a little love.</h2>
         <AboutText />
       </section>
@@ -141,7 +141,7 @@ export default function Home() {
           <Link href="/book">Book</Link>
           <Link href="/login">Admin</Link>
         </nav>
-        <span>© <Year /> Nails by Tega</span>
+        <span>© <Year /> Nailedbytega</span>
       </footer>
     </main>
   );

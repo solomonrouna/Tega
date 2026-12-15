@@ -13,7 +13,7 @@ export function HeroPhoto() {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={profile?.coverImageUrl ?? fallbackPhoto}
-      alt="Nails by Tega"
+      alt="Nailedbytega"
       fetchPriority="high"
     />
   );
