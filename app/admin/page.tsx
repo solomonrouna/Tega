@@ -12,6 +12,9 @@ import HoursEditor from "@/components/HoursEditor";
 import BookingsEditor from "@/components/BookingEditor";
 import BlockedEditor from "@/components/BlockedEditor";
 import GalleryEditor from "@/components/GalleryEditor";
+import TodayView from "@/components/TodayView";
+import EarningsView from "@/components/EarningsView";
+import MusicPlayer from "@/components/MusicPlayer";
 
 const card: React.CSSProperties = {
   background: "#fff",
@@ -33,7 +36,9 @@ const input: React.CSSProperties = {
 };
 
 const tabs = [
+  { id: "today", label: "Today" },
   { id: "bookings", label: "Bookings" },
+  { id: "earnings", label: "Earnings" },
   { id: "services", label: "Services" },
   { id: "gallery", label: "Gallery" },
   { id: "hours", label: "Hours" },
@@ -184,7 +189,7 @@ function ProfileEditor() {
 export default function Admin() {
   const { signOut } = useAuthActions();
   const router = useRouter();
-  const [tab, setTab] = useState<TabId>("bookings");
+  const [tab, setTab] = useState<TabId>("today");
   const bookings = useQuery(api.adminBookings.list);
   const newCount =
     bookings?.filter((b) => !b.seen && b.status === "pending").length ?? 0;
@@ -288,7 +293,9 @@ export default function Admin() {
         </div>
 
         {/* One section at a time */}
+        {tab === "today" && <TodayView />}
         {tab === "bookings" && <BookingsEditor />}
+        {tab === "earnings" && <EarningsView />}
         {tab === "services" && <ServicesEditor />}
         {tab === "gallery" && <GalleryEditor />}
         {tab === "hours" && (
@@ -317,6 +324,8 @@ export default function Admin() {
           </span>
         </p>
       </div>
+
+      <MusicPlayer />
     </main>
   );
 }

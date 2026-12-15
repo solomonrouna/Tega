@@ -22,6 +22,8 @@ export const list = query({
         return {
           ...b,
           serviceName: service?.name ?? "(deleted service)",
+          servicePrice: service?.price ?? 0,
+          serviceMinutes: service?.minutes ?? 0,
         };
       })
     );
