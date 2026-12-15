@@ -30,7 +30,7 @@ export default function Home() {
 
       <header className="navbar">
         <Link href="/" className="brand">
-          Nails by <span>Tega.</span>
+          Nailedby<span>tega.</span>
         </Link>
 
         <nav aria-label="Main">
@@ -72,9 +72,6 @@ export default function Home() {
 
         <div className="hero-image">
           <HeroPhoto />
-          <span className="image-caption">
-            A little detail makes all the difference.
-          </span>
         </div>
       </section>
 
@@ -100,7 +97,7 @@ export default function Home() {
         <span className="eyebrow">A LITTLE INSPIRATION</span>
         <h2>Recent work</h2>
 
-                <HomeGallery />
+        <HomeGallery />
       </section>
 
       <section className="steps-section">
@@ -132,7 +129,7 @@ export default function Home() {
 
       <footer>
         <Link href="/" className="brand">
-          Nails by <span>Tega.</span>
+          Nailedby<span>tega.</span>
         </Link>
         <p>Made with care.</p>
         <nav className="footer-links" aria-label="Footer">

@@ -59,11 +59,10 @@ function ProfileEditor() {
   const [phone, setPhone] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [instagram, setInstagram] = useState("");
-  const [profileImage, setProfileImage] = useState<Id<"_storage"> | undefined>();
   const [coverImage, setCoverImage] = useState<Id<"_storage"> | undefined>();
-  const [profilePreview, setProfilePreview] = useState<string | null>(null);
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (profile === undefined || loaded) return;
@@ -73,9 +72,7 @@ function ProfileEditor() {
       setPhone(profile.phone);
       setWhatsapp(profile.whatsapp);
       setInstagram(profile.instagram);
-      setProfileImage(profile.profileImage);
       setCoverImage(profile.coverImage);
-      setProfilePreview(profile.profileImageUrl);
       setCoverPreview(profile.coverImageUrl);
     }
     setLoaded(true);
@@ -92,19 +89,13 @@ function ProfileEditor() {
     return storageId;
   }
 
-  async function pickImage(file: File | undefined, kind: "profile" | "cover") {
+  async function pickCover(file: File | undefined) {
     if (!file) return;
     setMessage("Uploading photo...");
     try {
       const id = await upload(file);
-      const preview = URL.createObjectURL(file);
-      if (kind === "profile") {
-        setProfileImage(id);
-        setProfilePreview(preview);
-      } else {
-        setCoverImage(id);
-        setCoverPreview(preview);
-      }
+      setCoverImage(id);
+      setCoverPreview(URL.createObjectURL(file));
       setMessage("Photo ready. Press Save changes.");
     } catch {
       setMessage("Photo upload failed. Are you signed in as the owner?");
@@ -112,14 +103,19 @@ function ProfileEditor() {
   }
 
   async function onSave() {
+    setSaving(true);
     setMessage("Saving...");
     try {
-      await save({ name, description, phone, whatsapp, instagram, profileImage, coverImage });
+      await save({ name, description, phone, whatsapp, instagram, coverImage });
       setMessage("Saved ✓");
+      setTimeout(() => setMessage(""), 4000);
     } catch {
       setMessage("Could not save. Are you signed in as the owner?");
     }
+    setSaving(false);
   }
+
+  const isSaved = message.startsWith("Saved");
 
   return (
     <div style={card}>
@@ -156,30 +152,28 @@ function ProfileEditor() {
         </label>
       </div>
 
-      <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginBottom: 20 }}>
-        <div>
-          <p style={{ marginBottom: 6 }}>Profile photo</p>
-          {profilePreview && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={profilePreview} alt="Profile" style={{ width: 90, height: 90, borderRadius: "50%", objectFit: "cover", display: "block", marginBottom: 8 }} />
-          )}
-          <input type="file" accept="image/*" onChange={(e) => pickImage(e.target.files?.[0], "profile")} />
-        </div>
-        <div>
-          <p style={{ marginBottom: 6 }}>Cover photo (big photo on the homepage)</p>
-          {coverPreview && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={coverPreview} alt="Cover" style={{ width: 200, height: 120, borderRadius: 14, objectFit: "cover", display: "block", marginBottom: 8 }} />
-          )}
-          <input type="file" accept="image/*" onChange={(e) => pickImage(e.target.files?.[0], "cover")} />
-        </div>
+      <div style={{ marginBottom: 20 }}>
+        <p style={{ marginBottom: 6 }}>Cover photo (big photo on the homepage)</p>
+        {coverPreview && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={coverPreview} alt="Cover" style={{ width: 200, height: 120, borderRadius: 14, objectFit: "cover", display: "block", marginBottom: 8 }} />
+        )}
+        <input type="file" accept="image/*" onChange={(e) => pickCover(e.target.files?.[0])} />
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <button className="primary-button" onClick={onSave}>
-          Save changes
+      <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+        <button className="primary-button" onClick={onSave} disabled={saving}>
+          {saving ? "Saving..." : "Save changes"}
         </button>
-        <span style={{ color: "#8a7468" }}>{message}</span>
+        <span
+          style={{
+            color: isSaved ? "#2e7d32" : "#8a7468",
+            fontWeight: isSaved ? 700 : 400,
+            fontSize: isSaved ? "1.1rem" : "1rem",
+          }}
+        >
+          {message}
+        </span>
       </div>
     </div>
   );

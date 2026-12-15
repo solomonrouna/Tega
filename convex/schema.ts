@@ -28,6 +28,7 @@ export default defineSchema({
   gallery: defineTable({
     image: v.id("_storage"),
     caption: v.optional(v.string()),
+    order: v.optional(v.number()),
   }),
   bookings: defineTable({
     customerName: v.string(),

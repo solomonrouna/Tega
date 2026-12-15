@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@convex-dev/auth": "^2.1.0",
+    "@dnd-kit/helpers": "^0.5.4",
+    "@dnd-kit/react": "^0.5.4",
     "convex": "^1.51.2",
     "next": "16.5.1",
     "react": "19.3.1",
