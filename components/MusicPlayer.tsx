@@ -69,7 +69,7 @@ export default function MusicPlayer() {
 
   function save() {
     if (!toEmbed(text)) {
-      setError("Paste a Spotify or YouTube link.");
+      setError("https://open.spotify.com/track/6pk6E0SZxILzfaAGFngxEs?si=IhE_ge0EReKy2XWGAYK2kg&utm_source=copy-link&rowId=c87e96b81c2b92aa");
       return;
     }
     setError("");
