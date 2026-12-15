@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // The gift song from Ruona.
-const DEFAULT_LINK = "https://open.spotify.com/track/6pk6E0SZxILzfaAGFngxEs";
+const DEFAULT_LINK = "https://www.youtube.com/watch?v=8aRIsqbLN_U";
 
 function toEmbed(raw: string): { src: string; height: number } | null {
   try {
@@ -165,6 +165,7 @@ export default function MusicPlayer() {
             height={embed.height}
             style={{ border: 0, borderRadius: 12 }}
             allow="autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture"
+            allowFullScreen
             loading="lazy"
             title="Music player"
           />
