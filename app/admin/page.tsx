@@ -15,6 +15,7 @@ import GalleryEditor from "@/components/GalleryEditor";
 import TodayView from "@/components/TodayView";
 import EarningsView from "@/components/EarningsView";
 import MusicPlayer from "@/components/MusicPlayer";
+import Snowfall from "@/components/Snowfall"; // NEW
 
 const card: React.CSSProperties = {
   background: "#fff",
@@ -208,6 +209,9 @@ export default function Admin() {
         color: "#2a2220",
       }}
     >
+      {/* NEW: Christmas snow */}
+      <Snowfall />
+
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
         {/* Header */}
         <div
@@ -221,7 +225,7 @@ export default function Admin() {
           }}
         >
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "2rem", margin: 0 }}>
-            Welcome back, Tega
+            Welcome back, Tega 🎄
           </h1>
           <div style={{ display: "flex", gap: 18 }}>
             <Link href="/" style={{ color: "#8a7468" }}>
@@ -237,6 +241,21 @@ export default function Admin() {
               Sign out
             </button>
           </div>
+        </div>
+
+        {/* NEW: Christmas greeting bar */}
+        <div
+          style={{
+            background: "#7a1f2b",
+            color: "#fbeee0",
+            borderRadius: 14,
+            padding: "12px 18px",
+            marginBottom: 20,
+            fontSize: "0.95rem",
+            textAlign: "center",
+          }}
+        >
+          Merry Christmas, Tega ✨ Wishing you a bright and beautiful New Year.
         </div>
 
         {/* Tabs */}
@@ -259,7 +278,7 @@ export default function Admin() {
                   padding: "10px 18px",
                   borderRadius: 999,
                   border: "1px solid #e6d8d0",
-                  background: active ? "#2a2220" : "#fff",
+                  background: active ? "#7a1f2b" : "#fff", // CHANGED: Christmas red
                   color: active ? "#fff" : "#2a2220",
                   font: "inherit",
                   cursor: "pointer",

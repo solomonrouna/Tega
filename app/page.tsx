@@ -3,6 +3,7 @@ import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import HomeServices from "@/components/HomeServices";
 import { HeroPhoto, AboutText, ContactLinks } from "@/components/HomeProfile";
+import Snowfall from "@/components/Snowfall"; // NEW
 
 import HomeGallery from "@/components/HomeGallery";
 
@@ -27,6 +28,12 @@ export default function Home() {
   return (
     <main>
       <ScrollReveal />
+
+      {/* NEW: Christmas snow and banner */}
+      <Snowfall />
+      <div className="festive-bar">
+        🎄 Merry Christmas &amp; Happy New Year from Nailedbytega ✨
+      </div>
 
       <header className="navbar">
         <Link href="/" className="brand">
@@ -138,7 +145,7 @@ export default function Home() {
           <Link href="/book">Book</Link>
           <Link href="/login">Admin</Link>
         </nav>
-        <span>© <Year /> Nailedbytega</span>
+        <span>©️ <Year /> Nailedbytega</span>
       </footer>
     </main>
   );
